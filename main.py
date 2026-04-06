@@ -1,7 +1,7 @@
 # Import necessary libraries
 import yfinance as yf  # For downloading financial market data
 import pandas as pd     # For data manipulation and analysis
-
+import seaborn as sns     # For advanced data visualization
 # Machine learning tools from scikit-learn
 from sklearn.model_selection import train_test_split
 from sklearn.ensemble import RandomForestClassifier
@@ -51,8 +51,11 @@ data['Target'] = (data['Close'].shift(-1) > data['Close']).astype(int)
 # Remove rows with NaN values caused by rolling calculations and shifting
 data = data.dropna()
 
+corr_matrix = data[['Close', 'MA5A', 'MA20A', 'Return', 'Price_Change', 'Volatility']].corr()
+features = ['Close', 'MA5A', 'MA20A', 'Return', 'Price_Change', 'Volatility']
 # Preview engineered dataset
-print(data[['Close', 'Target']].head(10))
+print(data[['Close', 'MA5A', 'MA20A', 'Return', 'Price_Change', 'Volatility']].head(10))
+
 
 
 # ---------------------------------------------------------
